@@ -43,35 +43,3 @@
 | **Cơ sở dữ liệu** | Microsoft SQL Server (quản lý qua SSMS) |
 | **Kết nối DB** | JDBC Driver (`mssql-jdbc`) |
 | **Mô hình kiến trúc** | MVC (Model – DAO – Servlet – JSP) |
-
----
-
-## 🗄️ Thiết kế Cơ sở dữ liệu
-
-Hệ thống sử dụng 3 bảng quan hệ chính:
-*   `Users` **1 – N** `Categories`: Mỗi người dùng tự quản lý bộ danh mục riêng.
-*   `Users` **1 – N** `Tasks`: Mỗi công việc thuộc quyền sở hữu của một người dùng cụ thể.
-*   `Categories` **1 – N** `Tasks`: Phân loại công việc theo danh mục (cho phép `NULL`).
-
----
-
-## 📂 Cấu trúc thư mục dự án
-
-```text
-todo-web-app/
-├── database/
-│   └── schema.sql              # Script khởi tạo CSDL SQL Server
-├── src/
-│   └── main/
-│       ├── java/
-│       │   ├── controller/     # Các Servlet xử lý request (Auth, Task, Category)
-│       │   ├── dao/            # Các lớp truy vấn SQL (PreparedStatement)
-│       │   ├── filter/         # AuthenticationFilter, EncodingFilter (UTF-8)
-│       │   ├── model/          # Entity (User, Category, Task)
-│       │   └── util/           # DBContext, PasswordUtil
-│       └── webapp/
-│           ├── assets/         # CSS, JS, Images
-│           ├── views/          # Các trang JSP (login, register, dashboard...)
-│           └── WEB-INF/
-│               └── web.xml     # Cấu hình ứng dụng và trang lỗi (404, 500)
-└── pom.xml                     # Quản lý dependencies (nếu dùng Maven)
